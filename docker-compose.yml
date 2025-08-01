@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  cf-clearance-scraper-go:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - browserLimit=20
+      - timeOut=60000
+      - SKIP_LAUNCH=false
+      # - authToken=your-auth-token-here
+    volumes:
+      - /dev/shm:/dev/shm  # Shared memory for Chrome
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:3000/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
